@@ -39,9 +39,17 @@
 
 # 构建 Debug APK
 .\gradlew.bat assembleDebug
+
+# 构建签名 Release AAB（Google Play 上传）与 Release APK
+.\gradlew.bat bundleRelease assembleRelease
 ```
 
-产物位于 `app/build/outputs/apk/debug/app-debug.apk`。
+- 产物位置：
+  - Debug APK：`app/build/outputs/apk/debug/app-debug.apk`
+  - Release AAB：`app/build/outputs/bundle/release/app-release.aab`
+  - Release APK：`app/build/outputs/apk/release/app-release.apk`
+- Release 签名通过项目根目录（已 `.gitignore` 忽略）的 `keystore.properties` 读取，未提供该文件时仍可正常构建 Debug 版本与未签名 Release 包。
+- Google Play 上架文案与素材见 [PRIVACY_POLICY.md](PRIVACY_POLICY.md) 及 [store/play-store-listing.md](store/play-store-listing.md)。
 
 ## 许可证
 
